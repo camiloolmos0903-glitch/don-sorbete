@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Don Sorbete ERP</title>
+<meta name="theme-color" content="#E2486F">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail">
+    <div class="marca"><img src="{{ICONO}}" alt=""></div>
+    <button data-vista="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+    <button data-vista="vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Vender</button>
+    <button data-vista="inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Inventario<span class="alerta" id="alertaStock" hidden></span></button>
+    <button data-vista="compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v12H1zM14 8h4l4 4v4h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>Compras</button>
+    <button data-vista="gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Gastos</button>
+    <button data-vista="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2M2 10h20M6 3h12"/></svg>Caja<span class="alerta" id="alertaCaja" hidden>!</span></button>
+    <button data-vista="reportes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Reportes</button>
+    <div class="espacio"></div>
+    <button data-vista="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+  </nav>
+
+  <section class="vista" id="v-inicio"><div class="pagina" id="p-inicio"></div></section>
+
+  <section class="vista" id="v-vender">
+    <div class="catalogo">
+      <div class="barra">
+        <img class="logo" src="{{LOGO}}" alt="Don Sorbete">
+        <div class="buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="buscar" type="search" placeholder="Buscar producto…" autocomplete="off">
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <aside class="carrito">
+      <div class="cab"><h2>Venta actual</h2><button class="btn-txt" id="vaciar">Vaciar</button></div>
+      <div class="items" id="items"></div>
+      <div class="total-box">
+        <div id="miniCaja"></div>
+        <div class="total-row"><span id="nArticulos">0 artículos</span><b id="total">$0.00</b></div>
+        <button class="btn pri bloque" id="cobrar" disabled>Cobrar</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="vista" id="v-inventario"><div class="pagina" id="p-inventario"></div></section>
+  <section class="vista" id="v-compras"><div class="pagina" id="p-compras"></div></section>
+  <section class="vista" id="v-gastos"><div class="pagina" id="p-gastos"></div></section>
+  <section class="vista" id="v-caja"><div class="pagina" id="p-caja"></div></section>
+  <section class="vista" id="v-reportes"><div class="pagina" id="p-reportes"></div></section>
+  <section class="vista" id="v-ajustes"><div class="pagina" id="p-ajustes"></div></section>
+</div>
+
+<div class="modal-fondo" id="modalFondo"><div class="modal" id="modal"></div></div>
+<div class="dialogo-fondo" id="dialogoFondo"><div class="dialogo" id="dialogo"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="archivoRespaldo" accept=".json,application/json" hidden>
+
+<script>
+const LOGO = '{{LOGO}}';
+const ICONO = '{{ICONO}}';
+{{JS}}
+</script>
+</body>
+</html>
